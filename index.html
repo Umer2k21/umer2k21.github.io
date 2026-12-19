@@ -99,6 +99,12 @@
   .btn{transition:transform .2s ease,filter .2s ease,border-color .2s ease,color .2s ease}
   .btn:hover{transform:translateY(-3px)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1}}
+
+  .contact-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:210px}
+  .contact-card b{font-size:1.05rem;word-break:normal}
+  .contact-card p{color:var(--muted);font-size:.94rem;flex:1}
+  .card-btn{display:inline-block;margin-top:12px;background:var(--accent);color:#06231a;font-weight:750;font-size:.92rem;padding:9px 20px;border-radius:10px;text-decoration:none;transition:transform .2s ease,filter .2s ease}
+  .card-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
 </style>
 </head>
 <body>
@@ -190,10 +196,10 @@
   <section id="contact">
     <div class="label">Get in touch</div><h2>Let's Work Together</h2>
     <div class="contact-grid">
-      <a class="contact-card" href="mailto:umermali90k@gmail.com"><div class="icon">📧</div><span>Email</span><b>umermali90k@gmail.com</b></a>
-      <a class="contact-card" href="https://www.linkedin.com/in/umer-malik-b7173421a/" target="_blank" rel="noopener"><div class="icon">💼</div><span>LinkedIn</span><b>umer-malik-b7173421a</b></a>
-      <a class="contact-card" href="https://www.instagram.com/umermali90k" target="_blank" rel="noopener"><div class="icon">📸</div><span>Instagram</span><b>@umermali90k</b></a>
-      <div class="contact-card"><div class="icon">📍</div><span>Location</span><b>Mirpurkhas, Pakistan</b></div>
+      <div class="contact-card"><div class="icon">📧</div><span>Email</span><b>umermali90k@gmail.com</b><p>Send me an email and I'll reply soon.</p><a class="card-btn" href="mailto:umermali90k@gmail.com">Send Email</a></div>
+      <div class="contact-card"><div class="icon">💼</div><span>LinkedIn</span><b>Umer Malik</b><p>Connect with me professionally.</p><a class="card-btn" href="https://www.linkedin.com/in/umer-malik-b7173421a/" target="_blank" rel="noopener">Visit Profile</a></div>
+      <div class="contact-card"><div class="icon">📸</div><span>Instagram</span><b>@umermali90k</b><p>Follow me on Instagram.</p><a class="card-btn" href="https://www.instagram.com/umermali90k" target="_blank" rel="noopener">Follow</a></div>
+      <div class="contact-card"><div class="icon">📍</div><span>Location</span><b>Mirpurkhas, Pakistan</b><p>Based in Sindh, working remotely worldwide.</p><a class="card-btn" href="https://www.google.com/maps/search/?api=1&query=Mirpurkhas%2C+Sindh%2C+Pakistan" target="_blank" rel="noopener">View on Map</a></div>
     </div>
   </section>
 
