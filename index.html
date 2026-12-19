@@ -237,14 +237,14 @@
   <div class="modal">
     <button class="close" id="closeModal" aria-label="Close">✕</button>
     <h3>Send me an email</h3>
-    <p class="sub">Fill this form and your email box will open with everything ready to send to <b>umermali90k@gmail.com</b>.</p>
+    <p class="sub">Fill this form and press Send — your message will go straight to my inbox.</p>
     <form id="emailForm">
       <div class="field"><label for="fName">Your Name</label><input id="fName" type="text" placeholder="e.g. Ahmed Khan" required></div>
       <div class="field"><label for="fEmail">Your Email</label><input id="fEmail" type="email" placeholder="you@example.com" required></div>
       <div class="field"><label for="fSubject">Subject</label><input id="fSubject" type="text" placeholder="Project enquiry" value="Hello Umer"></div>
       <div class="field"><label for="fMsg">Message</label><textarea id="fMsg" placeholder="Write your message here..." required></textarea></div>
-      <button class="send-btn" type="submit">Open Email &amp; Send</button>
-      <p class="note">Your Gmail will open with this message ready — just press Send there.</p>
+      <button class="send-btn" type="submit" id="sendBtn">Send Message</button>
+      <p class="note" id="formNote">No new page will open — your message sends from here.</p>
     </form>
   </div>
 </div>
@@ -254,16 +254,35 @@
   document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('open'));
   modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
-  document.getElementById('emailForm').addEventListener('submit',e=>{
+  document.getElementById('emailForm').addEventListener('submit',async e=>{
     e.preventDefault();
+    const btn=document.getElementById('sendBtn');
+    const note=document.getElementById('formNote');
     const name=document.getElementById('fName').value.trim();
     const email=document.getElementById('fEmail').value.trim();
     const subject=document.getElementById('fSubject').value.trim()||'Hello Umer';
     const msg=document.getElementById('fMsg').value.trim();
-    const body=msg+'\n\n— '+name+' ('+email+')';
-    const url='https://mail.google.com/mail/?view=cm&fs=1&to=umermali90k@gmail.com&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-    window.open(url,'_blank');
-    modal.classList.remove('open');
+    btn.disabled=true; btn.textContent='Sending...'; note.textContent='';
+    try{
+      const res=await fetch('https://formsubmit.co/ajax/umermali90k@gmail.com',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({name:name,email:email,_subject:subject,message:msg,_template:'table'})
+      });
+      const data=await res.json().catch(()=>({}));
+      if(res.ok&&(data.success===true||data.success==='true')){
+        btn.textContent='✅ Message Sent!';
+        note.textContent='Thank you! Your message has been sent to Umer.';
+        e.target.reset();
+        setTimeout(()=>{modal.classList.remove('open');btn.disabled=false;btn.textContent='Send Message';note.textContent='No new page will open — your message sends from here.';},2200);
+      }else{
+        btn.disabled=false; btn.textContent='Send Message';
+        note.textContent='Could not send right now. Please email umermali90k@gmail.com directly.';
+      }
+    }catch(err){
+      btn.disabled=false; btn.textContent='Send Message';
+      note.textContent='Could not send right now. Please email umermali90k@gmail.com directly.';
+    }
   });
 </script>
 </body>
