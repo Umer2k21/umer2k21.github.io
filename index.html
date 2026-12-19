@@ -267,7 +267,7 @@
       const res=await fetch('https://formsubmit.co/ajax/umermali90k@gmail.com',{
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({name:name,email:email,_subject:subject,message:msg,_template:'table'})
+        body:JSON.stringify({name:name,email:email,_subject:subject,message:msg,_template:'table',_captcha:'false',_replyto:email})
       });
       const data=await res.json().catch(()=>({}));
       if(res.ok&&(data.success===true||data.success==='true')){
@@ -277,7 +277,7 @@
         setTimeout(()=>{modal.classList.remove('open');btn.disabled=false;btn.textContent='Send Message';note.textContent='No new page will open — your message sends from here.';},2200);
       }else{
         btn.disabled=false; btn.textContent='Send Message';
-        note.textContent='Could not send right now. Please email umermali90k@gmail.com directly.';
+        note.textContent=(data.message||'Could not send right now. Please email umermali90k@gmail.com directly.');
       }
     }catch(err){
       btn.disabled=false; btn.textContent='Send Message';
